@@ -1,0 +1,3 @@
+#!/bin/bash
+if out=$(/usr/bin/python3 "$HOME/surprise-me/surprise.py" 2>&1); then body="$out"; else body="Could not play: $(tail -1 <<<"$out")"; fi
+/usr/bin/osascript -e 'on run a' -e 'display notification (item 1 of a) with title "Surprise Me"' -e 'end run' "$body"
